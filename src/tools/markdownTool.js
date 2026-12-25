@@ -94,7 +94,7 @@ export const markdownTool = {
       inputEl.focus();
     });
 
-    inputEl.value = defaultMarkdown;
+    inputEl.value = ctx.initialInput || defaultMarkdown;
     updatePreview();
   }
 };

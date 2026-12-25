@@ -9,14 +9,22 @@
 
 零运行时依赖、纯本地计算的轻量版开发者在线工具箱（对标 [CorentinTh/it-tools](https://github.com/CorentinTh/it-tools)）。基于原生 HTML / CSS / ES Modules 构建，支持插件化工具扩展、暗黑模式、本地历史记录与响应式布局。
 
+## 核心创新
+
+区别于传统“工具平铺集合”，DevToolbox 引入了两个可组合的数据流能力：
+
+1. **纯函数管道工作流（Pipeline）**：将编解码、JSON 格式化/排序/压缩、时间戳解析与 Markdown 转 HTML 抽象为可串联的原子纯函数（`src/core/pipeline.js`）。支持自由增删排序步骤、保存自定义预设到 `localStorage`，并记录每一步的执行耗时与中间结果；任一步失败时自动短路并精准定位出错步骤。
+2. **智能输入类型嗅探**：在左侧搜索框（`Ctrl+K`）直接粘贴任意文本，无需手动翻找工具，自动识别 JSON、10/13 位 Unix 时间戳、URL 编码、Base64（含 **Base64 内嵌 JSON** 二次识别）与 Markdown，一键直达对应工具或直接送入多步管道执行。
+
 ## 功能列表
 
+- **管道工作流（Pipeline）**：支持内置预设（如 `Base64 解码 → JSON 格式化(排序)`）与自定义预设持久化、中间结果追踪与耗时统计。
 - **JSON 格式化与校验**：支持 2/4 空格缩进、递归按键名排序、压缩单行、字节/键数/深度统计，以及报错行列定位。
 - **Base64 / URL / HTML 编解码**：基于 `TextEncoder`/`TextDecoder` 实现完整 UTF-8（含中文与 emoji）安全编解码与双向交换。
 - **Markdown 实时预览**：纯 JS 安全解析器，支持标题、粗体、斜体、删除线、行内代码、代码块、引用块、列表与安全链接（先 HTML 转义并拦截 `javascript:` 协议防 XSS）。
 - **密码与 UUID 生成器**：基于 Web Crypto API（`crypto.getRandomValues` 与 `crypto.randomUUID`），消除取模偏差，支持易混淆字符排除与熵值强度评估。
 - **时间戳转换**：自动识别 10 位秒级与 13 位毫秒级时间戳，支持本地时间 / ISO 8601 / UTC / 相对时间双向转换。
-- **体验特性**：左侧分类导航 + `Ctrl+K` 实时搜索、Hash 路由（`#tool/<id>`）、深浅色主题持久化、最近操作历史抽屉、移动端抽屉菜单。
+- **体验特性**：左侧分类导航 + `Ctrl+K` 实时搜索与智能嗅探、Hash 路由（`#tool/<id>`）、深浅色主题持久化、最近操作历史抽屉、移动端抽屉菜单。
 
 ## 架构设计
 
@@ -26,9 +34,9 @@ dev-toolbox/
 ├── styles/main.css             # CSS 变量主题与响应式布局
 ├── scripts/dev-server.js       # 零依赖本地静态服务器（防路径穿越）
 ├── src/
-│   ├── app.js                  # 路由、导航、搜索、Toast 与工具挂载
-│   ├── core/                   # 纯逻辑模块（零 DOM 依赖，可独立单测）
-│   ├── state/                  # 主题与本地历史状态管理
+│   ├── app.js                  # 路由、导航、智能嗅探、工具上下文传递
+│   ├── core/                   # 纯逻辑模块（含 pipeline.js，零 DOM 依赖）
+│   ├── state/                  # 主题、历史记录与管道预设持久化
 │   └── tools/                  # 插件化工具视图与注册表 registry.js
 ├── tests/                      # 基于 node:test 的单元测试
 └── .github/workflows/          # CI 测试与 GitHub Pages 自动部署

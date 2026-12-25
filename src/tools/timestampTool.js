@@ -144,6 +144,9 @@ export const timestampTool = {
 
     const initialParsed = parseTimestamp(now);
     dateInputEl.value = initialParsed.local;
+    if (ctx.initialInput) {
+      tsInputEl.value = ctx.initialInput;
+    }
     runParse(false);
     runDateConvert(false);
   }

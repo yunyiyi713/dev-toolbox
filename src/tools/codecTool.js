@@ -110,7 +110,16 @@ export const codecTool = {
       ctx.copy(outputEl.value);
     });
 
-    inputEl.value = modeConfig.base64.sample;
-    run('encode');
+    if (ctx.initialMode && modeConfig[ctx.initialMode]) {
+      currentMode = ctx.initialMode;
+      modeButtons.forEach((item) => item.classList.toggle('is-active', item.dataset.mode === currentMode));
+    }
+    if (ctx.initialInput) {
+      inputEl.value = ctx.initialInput;
+      run('decode');
+    } else {
+      inputEl.value = modeConfig[currentMode].sample;
+      run('encode');
+    }
   }
 };

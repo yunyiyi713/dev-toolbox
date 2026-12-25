@@ -1,3 +1,4 @@
+import { pipelineTool } from './pipelineTool.js';
 import { jsonTool } from './jsonTool.js';
 import { codecTool } from './codecTool.js';
 import { markdownTool } from './markdownTool.js';
@@ -9,6 +10,7 @@ import { timestampTool } from './timestampTool.js';
  * 新增工具只需在 src/tools/ 下导出标准插件对象并加入此数组。
  */
 export const tools = [
+  pipelineTool,
   jsonTool,
   codecTool,
   markdownTool,

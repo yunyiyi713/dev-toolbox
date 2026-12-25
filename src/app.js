@@ -1,9 +1,11 @@
 import { tools, getToolById, searchTools } from './tools/registry.js';
+import { detectInputType } from './core/pipeline.js';
 import { getInitialTheme, applyTheme, toggleTheme } from './state/theme.js';
 import { getHistory, addHistoryItem, clearHistory } from './state/history.js';
 
 const navEl = document.querySelector('#tool-nav');
 const searchEl = document.querySelector('#tool-search');
+const sniffBarEl = document.querySelector('#smart-sniff-bar');
 const titleEl = document.querySelector('#tool-title');
 const descEl = document.querySelector('#tool-desc');
 const containerEl = document.querySelector('#tool-container');
@@ -20,6 +22,7 @@ const toastEl = document.querySelector('#toast');
 
 let activeToolId = tools[0]?.id || '';
 let toastTimer = null;
+let pendingHandoff = null;
 
 function showToast(message) {
   toastEl.textContent = message;
@@ -154,9 +157,15 @@ function renderActiveTool(toolId) {
   descEl.textContent = tool.description;
   containerEl.innerHTML = '';
 
+  const handoff = pendingHandoff && pendingHandoff.toolId === tool.id ? pendingHandoff : null;
+  pendingHandoff = null;
+
   tool.render(containerEl, {
     copy: copyText,
     toast: showToast,
+    initialInput: handoff?.input,
+    initialSteps: handoff?.steps,
+    initialMode: handoff?.mode,
     recordHistory(summary) {
       addHistoryItem(tool.id, tool.name, summary);
       if (!historyDrawerEl.hidden) {
@@ -181,8 +190,67 @@ themeToggleEl.addEventListener('click', () => {
   updateThemeButton(toggleTheme());
 });
 
+function navigateWithHandoff(handoff) {
+  pendingHandoff = handoff;
+  searchEl.value = '';
+  renderSniffHint('');
+  renderNav('');
+  closeSidebar();
+  const targetHash = `#tool/${handoff.toolId}`;
+  if (window.location.hash === targetHash) {
+    renderActiveTool(handoff.toolId);
+  } else {
+    window.location.hash = targetHash;
+  }
+}
+
+function renderSniffHint(rawValue) {
+  const detected = detectInputType(rawValue);
+  sniffBarEl.innerHTML = '';
+  if (!detected) {
+    sniffBarEl.hidden = true;
+    return;
+  }
+
+  sniffBarEl.hidden = false;
+  const label = document.createElement('div');
+  label.className = 'smart-sniff-label';
+  label.textContent = `识别为：${detected.label}`;
+
+  const actions = document.createElement('div');
+  actions.className = 'smart-sniff-actions';
+
+  const openToolBtn = document.createElement('button');
+  openToolBtn.type = 'button';
+  openToolBtn.className = 'btn btn-sm btn-primary';
+  openToolBtn.textContent = '直达工具';
+  openToolBtn.addEventListener('click', () => {
+    navigateWithHandoff({
+      toolId: detected.suggestedToolId,
+      input: rawValue.trim(),
+      mode: detected.suggestedMode
+    });
+  });
+
+  const pipeBtn = document.createElement('button');
+  pipeBtn.type = 'button';
+  pipeBtn.className = 'btn btn-sm';
+  pipeBtn.textContent = '管道运行';
+  pipeBtn.addEventListener('click', () => {
+    navigateWithHandoff({
+      toolId: 'pipeline',
+      input: rawValue.trim(),
+      steps: detected.suggestedSteps
+    });
+  });
+
+  actions.append(openToolBtn, pipeBtn);
+  sniffBarEl.append(label, actions);
+}
+
 searchEl.addEventListener('input', () => {
   renderNav(searchEl.value);
+  renderSniffHint(searchEl.value);
 });
 
 historyToggleEl.addEventListener('click', () => {

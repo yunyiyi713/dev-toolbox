@@ -109,7 +109,7 @@ export const jsonTool = {
       ctx.copy(outputEl.value);
     });
 
-    inputEl.value = sampleJson;
-    showResult(formatJson(sampleJson, { indent: 2 }), '格式化');
+    inputEl.value = ctx.initialInput || sampleJson;
+    showResult(formatJson(inputEl.value, { indent: 2 }), '格式化');
   }
 };
