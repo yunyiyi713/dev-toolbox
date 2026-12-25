@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevToolbox — 开发者在线工具箱</title>
+  <meta name="description" content="零依赖、纯本地计算的轻量版开发者在线工具箱">
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="工具导航">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">{ }</div>
+        <div>
+          <div class="brand-name">DevToolbox</div>
+          <div class="brand-sub">零依赖 · 本地计算</div>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <input
+          type="search"
+          id="tool-search"
+          class="search-input"
+          placeholder="搜索工具 (Ctrl+K)"
+          aria-label="搜索工具"
+        >
+      </div>
+
+      <nav class="tool-nav" id="tool-nav"></nav>
+
+      <div class="sidebar-footer">
+        <span class="meta-text">纯前端 · 离线可用</span>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="btn btn-sm mobile-menu-btn" id="menu-toggle" aria-label="打开工具菜单">菜单</button>
+          <div>
+            <h1 class="tool-title" id="tool-title">DevToolbox</h1>
+            <p class="tool-desc" id="tool-desc"></p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-sm" id="history-toggle" aria-expanded="false">最近历史</button>
+          <button type="button" class="btn btn-sm" id="theme-toggle" aria-label="切换主题">深色</button>
+        </div>
+      </header>
+
+      <section class="workspace" id="tool-container" aria-live="polite"></section>
+    </main>
+
+    <aside class="history-drawer" id="history-drawer" hidden aria-label="最近使用历史">
+      <div class="drawer-header">
+        <strong>最近历史</strong>
+        <div class="drawer-actions">
+          <button type="button" class="btn btn-sm" id="history-clear">清空</button>
+          <button type="button" class="btn btn-sm" id="history-close">关闭</button>
+        </div>
+      </div>
+      <ul class="history-list" id="history-list"></ul>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
