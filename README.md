@@ -1,5 +1,12 @@
 # DevToolbox
 
+[![CI](https://github.com/yunyiyi713/dev-toolbox/actions/workflows/ci.yml/badge.svg)](https://github.com/yunyiyi713/dev-toolbox/actions/workflows/ci.yml)
+[![Online Demo](https://img.shields.io/badge/demo-GitHub%20Pages-2563eb)](https://yunyiyi713.github.io/dev-toolbox/)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-10b981)](./package.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-f59e0b)](https://opensource.org/licenses/MIT)
+
+> **在线体验**：[https://yunyiyi713.github.io/dev-toolbox/](https://yunyiyi713.github.io/dev-toolbox/)
+
 零运行时依赖、纯本地计算的轻量版开发者在线工具箱（对标 [CorentinTh/it-tools](https://github.com/CorentinTh/it-tools)）。基于原生 HTML / CSS / ES Modules 构建，支持插件化工具扩展、暗黑模式、本地历史记录与响应式布局。
 
 ## 功能列表
